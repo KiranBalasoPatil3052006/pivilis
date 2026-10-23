@@ -56,3 +56,42 @@ Recorded current source evidence, preserved all staged source work, and made no 
 - Live recheck: not performed; connector quota unavailable.
 - Deployment: not performed.
 - Rollback: remove only the documentation additions if a report correction is required; no runtime behavior changed in this session.
+
+## 2026-10-24 — Technical SEO, AEO, GEO, and external-visibility audit
+
+### Files added
+
+- `reports/PIVILIS_CURRENT_STATE_AUDIT.md`
+- `reports/PIVILIS_TECHNICAL_SEO_FINDINGS.md`
+- `reports/PIVILIS_EXTERNAL_QUESTION_MAP.csv`
+- `reports/PIVILIS_SEARCH_DEMAND_AND_QUESTION_PRIORITIES.md`
+- `reports/PIVILIS_AI_VISIBILITY_BASELINE.md`
+- `reports/PIVILIS_CONTENT_CHANGE_RECOMMENDATIONS.md`
+
+### Existing research preserved
+
+- `reports/PIVILIS_EXTERNAL_QUESTION_BANK.md`
+- `reports/PIVILIS_EXTERNAL_QUESTION_BANK.csv`
+- `reports/PIVILIS_EXTERNAL_ENTITY_AUDIT.md`
+- `reports/PIVILIS_EXTERNAL_VISIBILITY_ACTION_PLAN.md`
+- `reports/PIVILIS_OWNER_CONFIRMATION_CHECKLIST.md`
+
+### Findings addressed and implementation decision
+
+- Revalidated the source and rendered local output for canonical URLs, metadata, robots, sitemap, structured data, public route status, and representative priority service routes.
+- No new Group A defect was found. No source code, user-facing content, metadata, structured data, design, route, external profile, DNS, hosting, analytics, or deployment change was made.
+- The existing source OAI-SearchBot rule was verified locally but was not edited. Any separate GPTBot policy remains an owner-preference decision.
+
+### Tests performed
+
+- The declared `pnpm` wrapper was attempted but refused before running project commands because its registry signature verification failed.
+- Used existing installed local binaries instead: Next route-type generation, TypeScript no-emit check, ESLint, and production build all passed.
+- Production build generated 93 application routes.
+- Local HTTP smoke test: representative public routes, `robots.txt`, and `sitemap.xml` returned 200; an unknown URL returned 404.
+- Local rendered checks: root and representative public/service pages produced expected apex canonicals and parseable JSON-LD; sitemap contained 87 unique apex URLs.
+
+### Outstanding risks and approvals
+
+- Live production, DNS, `www` host, Vercel, Search Console, Bing Webmaster Tools, analytics, Core Web Vitals, and external profiles were not accessed.
+- Local-profile eligibility, public location, leadership, pricing, proof, social URLs, and international claims require owner confirmation.
+- Deployment status: not performed. External publishing status: not performed.
