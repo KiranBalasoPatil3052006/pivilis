@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MotionAccents } from "@/components/motion-accents";
 import { Header, Footer } from "@/components/site-shell";
 import { PivilisPreloader } from "@/components/pivilis-preloader";
+import { CONTACT_EMAIL, CONTACT_NUMBERS } from "@/lib/contact";
 import {
   BRAND_DESCRIPTION,
   BRAND_TITLE,
@@ -85,7 +86,13 @@ const orgWebsiteSchema = {
         height: 1206,
         caption: SITE_NAME,
       },
-      email: "Pivilisofficial@gmail.com",
+      email: CONTACT_EMAIL,
+      contactPoint: CONTACT_NUMBERS.map((number) => ({
+        "@type": "ContactPoint",
+        telephone: number.schema,
+        email: CONTACT_EMAIL,
+        contactType: "customer support",
+      })),
       description: BRAND_DESCRIPTION,
     },
     {

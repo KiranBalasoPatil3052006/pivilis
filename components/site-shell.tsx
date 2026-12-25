@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {ArrowUpRight, ArrowRight, ArrowUp, Mail} from "lucide-react";
+import {ArrowUpRight, ArrowRight, ArrowUp, Mail, Phone} from "lucide-react";
+import { CONTACT_EMAIL, CONTACT_NUMBERS } from "@/lib/contact";
 
 const Orb = dynamic(() => import("./Orb"), { ssr: false });
 const Aurora = dynamic(() => import("./Aurora"), { ssr: false });
@@ -120,11 +121,25 @@ export function Footer() {
               One practical partner for the digital side of your business. We design, build, and automate around how your team actually works.
             </p>
 
-            <a href="mailto:Pivilisofficial@gmail.com" className="footer-contact-pill">
-              <Mail size={15} aria-hidden="true" />
-              <span>Pivilisofficial@gmail.com</span>
-              <ArrowUpRight size={13} className="footer-pill-arrow" aria-hidden="true" />
-            </a>
+            <div className="footer-contact-list">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="footer-contact-pill">
+                <Mail size={15} aria-hidden="true" />
+                <span>{CONTACT_EMAIL}</span>
+                <ArrowUpRight size={13} className="footer-pill-arrow" aria-hidden="true" />
+              </a>
+              <div className="footer-phone-row">
+                {CONTACT_NUMBERS.map((number) => (
+                  <a
+                    key={number.label}
+                    href={number.href}
+                    className="footer-contact-pill footer-phone-pill"
+                  >
+                    <Phone size={14} aria-hidden="true" />
+                    <span>{number.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Column 2: Navigation */}

@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { CONTACT_EMAIL, CONTACT_NUMBERS } from "@/lib/contact";
 import { SITE_URL, createPageMetadata, serializeJsonLd } from "@/lib/seo";
-
-const CONTACT_NUMBERS = [
-  { label: "8610335254", href: "tel:+918610335254", schema: "+91-8610335254" },
-  { label: "8610641610", href: "tel:+918610641610", schema: "+91-8610641610" },
-] as const;
 
 export const metadata: Metadata = createPageMetadata({
   title: "Contact",
@@ -32,7 +28,7 @@ const contactPageSchema = {
     contactPoint: CONTACT_NUMBERS.map((number) => ({
       "@type": "ContactPoint",
       telephone: number.schema,
-      email: "Pivilisofficial@gmail.com",
+      email: CONTACT_EMAIL,
       contactType: "customer support",
     })),
   },
