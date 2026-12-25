@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { SITE_URL, createPageMetadata, serializeJsonLd } from "@/lib/seo";
+
+const CONTACT_NUMBERS = [
+  { label: "8610335254", href: "tel:+918610335254", schema: "+91-8610335254" },
+  { label: "8610641610", href: "tel:+918610641610", schema: "+91-8610641610" },
+] as const;
 
 export const metadata: Metadata = createPageMetadata({
   title: "Contact",
@@ -23,11 +29,12 @@ const contactPageSchema = {
   mainEntity: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
-    contactPoint: {
+    contactPoint: CONTACT_NUMBERS.map((number) => ({
       "@type": "ContactPoint",
+      telephone: number.schema,
       email: "Pivilisofficial@gmail.com",
       contactType: "customer support",
-    },
+    })),
   },
 };
 
@@ -65,6 +72,21 @@ export default function Contact() {
               <p className="muted" style={{ lineHeight: 1.6 }}>
                 We can talk through the options after understanding your goal.
               </p>
+            </div>
+            <div className="contact-direct">
+              <span className="contact-direct-label">Call us</span>
+              <div className="contact-phone-list">
+                {CONTACT_NUMBERS.map((number) => (
+                  <a
+                    key={number.label}
+                    href={number.href}
+                    className="contact-phone-link"
+                  >
+                    <Phone size={15} aria-hidden="true" />
+                    <span>{number.label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
           <ContactForm />
